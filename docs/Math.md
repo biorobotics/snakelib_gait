@@ -100,7 +100,7 @@ $$
 \end{bmatrix}
 $$
 
-Notice that $\mathbf{A}$ and $\mathbf{B}$ are no longer the normal and binormal vectors, which are fixed for a given curve. Instead, these vectors can vary arbirtrarily, allowing us to specify a arbitrary curve with arbitrary frames along the length of S as well as represent curves with zero curvature. In terms of snake anatomy, one can think of $\mathbf{A}$ or $\mathbf{B}$ defining the back or belly of the snake, though the choice is arbitrary. In the bellows model, we do not twist along the backbone of the snake, so we can elimiate the $\tau(s)$ terms entirely.
+Notice that $\mathbf{A}$ and $\mathbf{B}$ are no longer the normal and binormal vectors, which are fixed for a given curve. Instead, these vectors can vary arbirtrarily, allowing us to specify a arbitrary curve with arbitrary frames along the length of S as well as represent curves with zero curvature. In terms of snake anatomy, one can think of $\mathbf{A}$ or $\mathbf{B}$ defining the back or belly of the snake, though the choice is arbitrary. In the bellows model, we do not twist along the backbone of the snake, so we can eliminate the $\tau(s)$ terms entirely.
 
 $$
 \begin{bmatrix}
@@ -122,7 +122,7 @@ $$
 
 Yamada and Hirose go on to prove that this bellows model can reproduce any curve that the Frenet-Serret mechanism is capable of producing as well as several that the Frenet-Serret mechanism cannot. It also perfectly reproduces the kinematics of our snake robots, since each joint has one degree of freedom in the lateral or dorsal direction.
 
-### Rolling and helical Gaits [^ModelingRolling]
+### Rolling and helical gaits [^ModelingRolling]
 
 Our group also applied these continous curve methods to helical gaits. Starting from the Bellows Model, the curvature of the backbone curve $\kappa(s)$ where $s$ is arc length is split into dorsal curvature $\kappa_d(s)$ and lateral curvature $\kappa_l(s)$:
 
@@ -155,7 +155,7 @@ The corresponding joint angles for dorsal and lateral curvatures $\kappa_d(s)$ a
 Without loss of generality, we can set $\phi_0(t) = t$. Correspondingly, the dorsal and lateral curvatures $\kappa_d(s,t)$ and $\kappa_l(s,t)$ as well as the resulting joint angles $\alpha(i, t)$ are also time dependent. At each timestep the curvature integration  is computed and the joint angles are updated. Though the curvature integration is quite fast, it still slows down the generation of control inputs. The following steps allow us to simplify this computation and leads to some insights into compound serpenoid curves.
 
 
-Substituting Eqn. 2 into Eqn. 1 results in:
+Substituting Eqn. 3 into Eqn. 1 results in:
 
 ```math
 \begin{aligned}
@@ -176,7 +176,7 @@ For clarity, we introduce two variables, $\alpha_{\sin}(i)$ and $\alpha_{\cos}(b
 \end{aligned}
 ```
 
-Subsituting Eqn. 4 into Eqn. 3 results in
+Substituting Eqn. 5 into Eqn. 4 results in
 
 ```math
 \alpha_d(t,i) = \cos(t) \alpha_{\cos}(i) - \sin(t) \alpha_{\sin}(i) \qquad\text{(8)}
@@ -214,7 +214,7 @@ and the torsion is
 \tau(s) = \frac{p}{r^2 + p^2} = \bar{\tau}
 ```
 
-substituting these into  Eqn. 6:
+Substituting these into Eqn. 6:
 
 ```math
 \begin{aligned}
