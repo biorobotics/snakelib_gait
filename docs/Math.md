@@ -43,7 +43,7 @@ $$
 \frac{d\mathbf{T}}{ds} &= \kappa(s)\mathbf{N}
 \\
 \\
-\frac{d\mathbf{N}}{ds} &= -\kappa(s)\mathbf{N} + \tau(s)\mathbf{B},
+\frac{d\mathbf{N}}{ds} &= -\kappa(s)\mathbf{T} + \tau(s)\mathbf{B},
 \\
 \\
 \frac{d\mathbf{B}}{ds} &= - \tau(s)\mathbf{N},
