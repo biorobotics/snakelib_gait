@@ -33,7 +33,7 @@ The most common approach is to begin by using Frenet-Serret curves, which integr
 The Frenet-Serret equations define a non-degenerate (nonzero curvature) three dimensional curve as a moving frame composed of three vectors:
 
 * $\mathbf{T}$ is the unit vector tangent to the curve,
-* $\mathbf{N}$ is the normal unit vector, or the derivative of $\mathbf{T}$ with respect to the arc lenth of the curve. 
+* $\mathbf{N}$ is the normal unit vector, or the derivative of $\mathbf{T}$ with respect to the arc length of the curve. 
 * $\mathbf{B}$ is the binormal unit vector, which is the cross product of $\mathbf{T}$ and $\mathbf{N}$
 
 The Frenet–Serret formulas are:
