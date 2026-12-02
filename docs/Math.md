@@ -221,7 +221,7 @@ Substituting these into Eqn. 6:
 \alpha_{\sin}(i) =& \int_{(i-1)m}^{(i+1)m}\kappa(s)\sin(\bar{\tau} s)ds
 \\
 \\
-                 =& \frac{\bar{\kappa}}{\bar{\tau}}\Big(\cos(\bar{\tau}m \cdot (i+1)) - \cos(\bar{\tau}m \cdot (i-1))\Big)
+                 =& \frac{\bar{\kappa}}{\bar{\tau}}\Big(-\cos(\bar{\tau}m \cdot (i+1)) - (-\cos(\bar{\tau}m \cdot (i-1)))\Big)
 \\
 \\
                  =& \frac{2\bar{\kappa}}{\bar{\tau}}\sin(\bar{\tau}m)\sin(\bar{\tau}mi) \\
