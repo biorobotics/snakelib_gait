@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.linalg import expm
 
 from .shape import Shape
 
@@ -84,3 +85,69 @@ def compound_serpenoid(
             phase_shift if i else 0
         ))
     return Shape.from_angles(backbones[0], backbones[1])
+
+
+# https://ieeexplore.ieee.org/document/1642140
+def get_bellows_twist(ka, kb, tau=0.0):
+    M = len(ka)
+    xi = np.zeros((M, 4, 4), dtype=np.float64)
+    xi[:, 0, 1] = -kb
+    xi[:, 0, 2] = ka
+    xi[:, 0, 3] = 1.0
+    xi[:, 1, 0] = kb
+    xi[:, 1, 2] = -tau
+    xi[:, 2, 0] = -ka
+    xi[:, 2, 1] = tau
+    xi[:, 0:3, 0:3] = [x.T for x in xi[:, 0:3, 0:3]]
+    return xi
+
+
+def continuous_serpenoid(
+        n_points, phase, n_modules, module_length, offset, amplitude,
+        spatial_frequency, time_frequency, phase_shift, T0):
+
+    s_grid = np.linspace(0, n_modules * module_length, n_points)
+    h = np.diff(s_grid)
+    s_mid = s_grid[:-1] + 0.5 * h
+
+    # Evaluate curvatures at all grid points and midpoints
+    ka_nodes = serpenoid(
+        phase, s_grid / module_length, offset, amplitude,
+        spatial_frequency, time_frequency, 0
+    ) / module_length / 2
+    kb_nodes = serpenoid(
+        phase, s_grid / module_length, offset, amplitude,
+        spatial_frequency, time_frequency, phase_shift) / module_length / 2
+    ka_mid = serpenoid(
+        phase, s_mid / module_length, offset, amplitude,
+        spatial_frequency, time_frequency, 0
+    ) / module_length / 2
+    kb_mid = serpenoid(
+        phase, s_mid / module_length, offset, amplitude,
+        spatial_frequency, time_frequency, phase_shift
+    ) / module_length / 2
+
+    # Construct stage twists 1-4
+    xi_nodes = get_bellows_twist(ka_nodes, kb_nodes)
+    k1 = xi_nodes[:-1]
+    k2 = get_bellows_twist(ka_mid, kb_mid)
+    # k3 is equal to k2
+    k4 = xi_nodes[1:]
+
+    # 4th-order Munthe-Kaas step
+    h_b = h[:, None, None]
+    lie_bracket = k1 @ k4 - k4 @ k1
+    simpsons_rule = (k1 + 4.0 * k2 + k4) / 6.0  # Quadratic approximation
+    omega = h_b * simpsons_rule + (h_b**2 / 12.0) * lie_bracket
+
+    # Compute all relative step transforms T_step[i] = expm(omega[i])
+    T_steps = expm(omega)
+
+    # Accumulate global transforms sequentially
+    N = len(s_grid)
+    T_hist = np.empty((N, 4, 4), dtype=np.float64)
+    T_hist[0] = T0
+    for i in range(N - 1):
+        T_hist[i + 1] = T_hist[i] @ T_steps[i]
+
+    return T_hist
