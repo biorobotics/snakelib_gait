@@ -88,24 +88,67 @@ def compound_serpenoid(
 
 
 # https://ieeexplore.ieee.org/document/1642140
-def get_bellows_twist(ka, kb, tau=0.0):
-    M = len(ka)
-    xi = np.zeros((M, 4, 4), dtype=np.float64)
-    xi[:, 0, 1] = -kb
-    xi[:, 0, 2] = ka
+def get_bellows_twist(ka, kb):
+    """Calculate the instantaneous twist based on the bellows model.
+
+    Args:
+        ka: Array of shape (N,) representing the lateral curvature
+        kb: Array of shape (N,) representing the dorsal curvature
+
+    Returns:
+        Array of shape (N, 4, 4) representing the zero-torsion body twist along
+        the backbone of the robot.
+    """
+    N = len(ka)
+    xi = np.zeros((N, 4, 4), dtype=np.float64)
+    xi[:, 0, 1] = kb
+    xi[:, 0, 2] = -ka
     xi[:, 0, 3] = 1.0
-    xi[:, 1, 0] = kb
-    xi[:, 1, 2] = -tau
-    xi[:, 2, 0] = -ka
-    xi[:, 2, 1] = tau
-    xi[:, 0:3, 0:3] = [x.T for x in xi[:, 0:3, 0:3]]
+    xi[:, 1, 0] = -kb
+    xi[:, 1, 2] = 0
+    xi[:, 2, 0] = ka
+    xi[:, 2, 1] = 0
     return xi
 
 
 def continuous_serpenoid(
         n_points, phase, n_modules, module_length, offset, amplitude,
         spatial_frequency, time_frequency, phase_shift, T0):
+    """Generate a compound serpenoid curve as if with infinitely many modules.
 
+    Args:
+        n_points:
+            How many points to generate along the smooth backbone curve. Low
+            numbers could result in an incorrect curvature.
+        phase:
+            Abstract time value that lets us set where we are in the gait cycle.
+        n_modules:
+            Integer representing number of modules. The arc-length of the
+            output curve will be n_modules * module_length
+        module_length:
+            Float representing the length of one module. This is in the same
+            unit as the output positions.
+        offsets:
+            The offsets about which each sine wave is centered. This can be a an
+            array of shape (2,) or (n_modules, 2).
+        amplitudes:
+            Amplitudes of each sin wave. This can be a an array of shape (2,)
+            or (n_modules, 2).
+        spatial_frequencies:
+            Inverse of wavelengths or 1 / (the number of modules in one cycle).
+            By using frequency instead of wavelenth, waves which are purely
+            temporal in nature can be represented with a frequency of zero
+            rather than an infinite wavelength. This is an array of shape (2,).
+        time_frequencies:
+            How many cycles each wave goes through with respect to phase. This
+            is an array of shape (2,).
+        phase_shift:
+            Phase offset added to the second backbone curve.
+
+    Returns:
+        Array of shape (n_points, 4, 4) representing the continuous module
+        frame along the backbone of the snake.
+    """
     s_grid = np.linspace(0, n_modules * module_length, n_points)
     h = np.diff(s_grid)
     s_mid = s_grid[:-1] + 0.5 * h
