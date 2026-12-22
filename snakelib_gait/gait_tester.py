@@ -3,10 +3,7 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 
-from .gaits import compound_serpenoid
-from .gaits import helix
-from .gaits import helix_auto
-from .gaits import sidewind
+from .gaits import compound_serpenoid, helix, helix_auto, sidewind
 
 
 def flip_axes(target_angles: np.ndarray):
@@ -57,7 +54,7 @@ class GaitTester(Node):
 
         for gait_name, (_, parameters) in self.gaits.items():
             for param, value in parameters.items():
-                self.declare_parameter(f"{gait_name}.{param}", value)
+                self.declare_parameter(f'{gait_name}.{param}', value)
 
         self.subscriber_ = self.create_subscription(
             JointState,
@@ -84,7 +81,7 @@ class GaitTester(Node):
         msg.effort = [0] * len(msg.effort)
         n_modules = len(msg.name)
         params = {}
-        for key in self.gaits[gait_name][1].keys():
+        for key in self.gaits[gait_name][1]:
             params[key] = self.get_parameter(f'{gait_name}.{key}').value
         msg.position = flip_axes(self.gaits[gait_name][0](
             self.gait_phase,
